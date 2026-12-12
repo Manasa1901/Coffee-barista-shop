@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5efe6">
+    <title>Coffee Barista | Your mood, your coffee</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #2f211b;
+            --muted: #82736a;
+            --coffee: #70452f;
+            --coffee-dark: #4a2d20;
+            --copper: #bd6946;
+            --cream: #f5efe6;
+            --paper: #fffdf9;
+            --line: #e9dfd2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 82% 4%, #e8d2b84d 0, transparent 32rem),
+                var(--cream);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        button, select { font: inherit; }
+
+        .site-header,
+        .page-shell,
+        .site-footer {
+            width: min(1120px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #d9cdbd;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: -.04em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--coffee-dark);
+            color: #fff8ed;
+            font-size: 20px;
+        }
+
+        .menu-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #62544b;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #71946c;
+            box-shadow: 0 0 0 4px #71946c20;
+        }
+
+        .hero {
+            min-height: 310px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 32px;
+            padding: 42px 0 36px;
+        }
+
+        .eyebrow,
+        .section-kicker {
+            margin: 0 0 14px;
+            color: var(--copper);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 660px;
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(42px, 6vw, 70px);
+            font-weight: 500;
+            letter-spacing: -.055em;
+            line-height: .99;
+        }
+
+        .hero h1 em {
+            color: var(--coffee);
+            font-weight: 400;
+        }
+
+        .hero-copy > p:not(.eyebrow) {
+            max-width: 470px;
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .hero-art {
+            min-height: 230px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid #dfcfba;
+            border-radius: 46% 54% 37% 63% / 51% 42% 58% 49%;
+            background:
+                radial-gradient(circle at 50% 45%, #f8e9d3 0 23%, transparent 24%),
+                linear-gradient(145deg, #e6d3ba, #d6b998);
+        }
+
+        .hero-art::before,
+        .hero-art::after {
+            position: absolute;
+            content: "";
+            border: 1px solid #fff9ef80;
+            border-radius: 50%;
+        }
+
+        .hero-art::before {
+            width: 245px;
+            height: 245px;
+        }
+
+        .hero-art::after {
+            width: 190px;
+            height: 190px;
+        }
+
+        .hero-cup {
+            z-index: 1;
+            filter: drop-shadow(0 13px 10px #4a2d2033);
+            font-size: clamp(94px, 12vw, 138px);
+            line-height: 1;
+        }
+
+        .art-label {
+            position: absolute;
+            z-index: 2;
+            right: 50%;
+            bottom: 22px;
+            padding: 9px 13px;
+            border: 1px solid #fff9ef;
+            border-radius: 999px;
+            background: #fffdf9e8;
+            color: var(--coffee-dark);
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transform: translateX(50%);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .panel {
+            padding: clamp(22px, 3vw, 32px);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--paper);
+            box-shadow: 0 16px 45px #3927190c;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #f2e7d9;
+            color: var(--coffee);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .panel h2 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 25px;
+            font-weight: 500;
+            letter-spacing: -.025em;
+        }
+
+        .panel-intro {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .field { margin-top: 20px; }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #51443b;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .04em;
+        }
+
+        .select-wrap { position: relative; }
+
+        select {
+            width: 100%;
+            min-height: 50px;
+            padding: 0 42px 0 14px;
+            appearance: none;
+            border: 1px solid #ded2c4;
+            border-radius: 12px;
+            outline: none;
+            background: #fffefa;
+            color: var(--ink);
+            cursor: pointer;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+
+        .select-wrap::after {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            color: var(--muted);
+            content: "⌄";
+            font-size: 18px;
+            pointer-events: none;
+            transform: translateY(-57%);
+        }
+
+        select:hover { border-color: #bca58f; }
+        select:focus-visible {
+            border-color: var(--copper);
+            box-shadow: 0 0 0 4px #bd694620;
+        }
+
+        .brew-button {
+            width: 100%;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+            border: 0;
+            border-radius: 13px;
+            background: var(--coffee-dark);
+            color: #fffaf3;
+            cursor: pointer;
+            font-weight: 750;
+            transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+        }
+
+        .brew-button:hover {
+            background: var(--coffee);
+            box-shadow: 0 8px 18px #4a2d2026;
+            transform: translateY(-1px);
+        }
+
+        .brew-button:focus-visible {
+            outline: 3px solid #bd694680;
+            outline-offset: 3px;
+        }
+
+        .brew-button:disabled {
+            cursor: wait;
+            opacity: .72;
+            transform: none;
+        }
+
+        .button-icon { font-size: 18px; }
+
+        .helper-note {
+            margin: 14px 0 0;
+            color: #92847a;
+            font-size: 11px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .result-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-panel .panel-heading { margin-bottom: 18px; }
+
+        #result {
+            min-height: 210px;
+            flex: 1;
+            padding: 22px;
+            border: 1px solid #eee5da;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fbf7f0, #f7f0e6);
+            color: var(--ink);
+        }
+
+        .empty-state {
+            min-height: 165px;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+            border: 1px solid #e8d9c7;
+            border-radius: 16px;
+            background: #fffdf9;
+            font-size: 23px;
+        }
+
+        .empty-state strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .empty-state span:last-child {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .recommendation-name {
+            margin: 0 0 9px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: -.025em;
+        }
+
+        .recommendation-description {
+            margin: 0;
+            color: #6f6057;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .recommendation-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0 0;
+        }
+
+        .detail-chip {
+            padding: 7px 10px;
+            border: 1px solid #e5d7c6;
+            border-radius: 999px;
+            background: #fffdf9;
+            color: #624532;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .recommendation-reason {
+            margin: 18px 0 0;
+            padding-top: 15px;
+            border-top: 1px solid #e7dccf;
+            color: var(--coffee-dark);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        #result.is-error {
+            border-color: #e8c5bb;
+            background: #fff5f1;
+            color: #8d3926;
+        }
+
+        .loading-message {
+            min-height: 165px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .spinner {
+            width: 17px;
+            height: 17px;
+            border: 2px solid #ddcfc0;
+            border-top-color: var(--copper);
+            border-radius: 50%;
+            animation: spin .75s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .site-footer {
+            padding: 26px 0 34px;
+            color: #8b7b70;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .site-header,
+            .page-shell,
+            .site-footer { width: min(100% - 32px, 560px); }
+
+            .hero {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 44px 0 28px;
+            }
+
+            .hero-art {
+                min-height: 180px;
+                grid-row: 1;
+            }
+
+            .hero-art::before { width: 200px; height: 200px; }
+            .hero-art::after { width: 155px; height: 155px; }
+            .hero-cup { font-size: 100px; }
+            .hero-copy { grid-row: 2; }
+
+            .hero h1 { font-size: clamp(42px, 11vw, 58px); }
+            .content-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 420px) {
+            .site-header { min-height: 70px; }
+            .brand { font-size: 16px; }
+            .menu-status { font-size: 11px; }
+            .panel { padding: 21px 18px; }
+            #result { padding: 18px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="/" aria-label="Coffee Barista home">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>Coffee Barista</span>
+    </a>
+    <div class="menu-status"><span class="status-dot" aria-hidden="true"></span> Matched from our menu</div>
+</header>
+
+<main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+            <p class="eyebrow">Your mood, your moment</p>
+            <h1 id="page-title">A little coffee,<br><em>a better day.</em></h1>
+            <p>Tell us how today feels. We'll find a cup from the menu that fits just right.</p>
+        </div>
+        <div class="hero-art" role="img" aria-label="A warm cup of coffee">
+            <span class="hero-cup" aria-hidden="true">☕</span>
+            <span class="art-label">Brewed for you</span>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <section class="panel" aria-labelledby="preferences-title">
+            <div class="panel-heading">
+                <span class="step-number" aria-hidden="true">01</span>
+                <div>
+                    <h2 id="preferences-title">Set your mood</h2>
+                    <p class="panel-intro">A couple of little details help us find your match.</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="mood">How are you feeling?</label>
+                <div class="select-wrap">
+                    <select id="mood" name="mood">
+                        <option value="sleepy">😴 Sleepy</option>
+                        <option value="happy">😊 Happy</option>
+                        <option value="stressed">😵 Stressed</option>
+                        <option value="bored">🥱 Bored</option>
+                        <option value="energetic">⚡ Energetic</option>
+                        <option value="focused">🧠 Need focus</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="temperature">What sounds good?</label>
+                <div class="select-wrap">
+                    <select id="temperature" name="temperature">
+                        <option value="any">Surprise me</option>
+                        <option value="hot">🔥 Something hot</option>
+                        <option value="cold">🧊 Something cold</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="brew-button" id="brewButton" type="button" onclick="brewCoffee()">
+                <span class="button-icon" aria-hidden="true">✦</span>
+                <span class="button-label">Brew my coffee</span>
+            </button>
+            <p class="helper-note">Every recommendation is picked from our coffee menu.</p>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="recommendation-title">
+            <div class="panel-heading">
+                <span class="step-number" aria-hidden="true">02</span>
+                <div>
+                    <h2 id="recommendation-title">Your coffee match</h2>
+                    <p class="panel-intro">Your next favourite might be one click away.</p>
+                </div>
+            </div>
+
+            <div id="result" role="status" aria-live="polite">
+                <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">☕</span>
+                    <strong>Your next cup is waiting</strong>
+                    <span>Choose your mood, then brew a match from our menu.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">Made with ☕ and a little Bengaluru madness.</footer>
+
+<script>
+async function brewCoffee() {
+    const mood = document.getElementById("mood").value;
+    const temperature = document.getElementById("temperature").value;
+    const button = document.getElementById("brewButton");
+    const buttonLabel = button.querySelector(".button-label");
+    const result = document.getElementById("result");
+
+    if (!["sleepy", "happy", "stressed", "bored", "energetic", "focused"].includes(mood)
+            || !["any", "hot", "cold"].includes(temperature)) {
+        result.classList.add("is-error");
+        result.textContent = "Choose a valid mood and temperature.";
+        return;
+    }
+
+    button.disabled = true;
+    buttonLabel.textContent = "Finding your match...";
+    result.classList.remove("is-error");
+    result.replaceChildren();
+
+    const loading = document.createElement("div");
+    loading.className = "loading-message";
+    const spinner = document.createElement("span");
+    spinner.className = "spinner";
+    spinner.setAttribute("aria-hidden", "true");
+    const loadingText = document.createElement("span");
+    loadingText.textContent = "Finding a coffee from the menu...";
+    loading.append(spinner, loadingText);
+    result.append(loading);
+
+    try {
+        const response = await fetch(
+            `/coffee?mood=${encodeURIComponent(mood)}&temperature=${encodeURIComponent(temperature)}`
+        );
+        const recommendation = await response.json();
+
+        if (!response.ok) {
+            throw new Error(recommendation.message || `Request failed (${response.status}).`);
+        }
+
+        const title = document.createElement("h2");
+        title.className = "recommendation-name";
+        title.textContent = recommendation.name;
+
+        const description = document.createElement("p");
+        description.className = "recommendation-description";
+        description.textContent = recommendation.description || "A barista's special from our menu.";
+
+        const details = document.createElement("p");
+        details.className = "recommendation-details";
+        const price = Number(recommendation.price);
+        const formattedPrice = Number.isFinite(price)
+            ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(price)
+            : "Price unavailable";
+        const typeChip = document.createElement("span");
+        typeChip.className = "detail-chip";
+        typeChip.textContent = `${recommendation.type} coffee`;
+        const priceChip = document.createElement("span");
+        priceChip.className = "detail-chip";
+        priceChip.textContent = formattedPrice;
+        details.append(typeChip, priceChip);
+
+        const reason = document.createElement("p");
+        reason.className = "recommendation-reason";
+        reason.textContent = recommendation.reason;
+
+        result.replaceChildren(title, description, details, reason);
+    } catch (error) {
+        console.error("Coffee recommendation failed", error);
+        result.classList.add("is-error");
+        result.textContent = error instanceof TypeError
+            ? "Couldn't reach Coffee Barista. Check that the app is running and try again."
+            : error instanceof Error
+                ? error.message
+                : "Unable to get a coffee recommendation.";
+    } finally {
+        button.disabled = false;
+        buttonLabel.textContent = "Brew my coffee";
+    }
+}
+</script>
+
+</body>
+</html>
